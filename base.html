@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Creation Portal</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="center-header">Employee Creation Portal</div>
+
+<div class="tab-box">
+    <a href="/recruitment" class="tab {% if active_tab=='recruitment' %}active{% endif %}">Recruitment</a>
+    <a href="/onboarding" class="tab {% if active_tab=='onboarding' %}active{% endif %}">Onboarding</a>
+</div>
+
+<div class="content">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

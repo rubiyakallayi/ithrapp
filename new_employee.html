@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h4 class="table-label">New Employee Addition</h4>
+
+<form method="post" action="/save_employees">
+<table>
+<tr>
+<th>Staff ID</th><th>First</th><th>Last</th><th>Username</th><th>Email</th>
+<th>Dept</th><th>Division</th><th>Manager</th><th>Position</th><th>Country</th>
+</tr>
+
+{% for i in range(5) %}
+<tr>
+<td><input name="staff_id"></td><td><input name="first_name"></td><td><input name="last_name"></td>
+<td><input name="username"></td><td><input name="email"></td>
+<td><input name="department"></td><td><input name="division"></td>
+<td><input name="manager"></td><td><input name="position"></td><td><input name="country"></td>
+</tr>
+{% endfor %}
+</table>
+
+<button>Save Employees</button>
+</form>
+
+{% endblock %}

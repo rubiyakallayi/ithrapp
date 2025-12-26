@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="top-actions">
+    <form method="post" style="display:inline-block">
+        Department <input name="department" placeholder="Filter by Department">
+        Division <input name="division" placeholder="Filter by Division">
+        <button type="submit">Sort</button>
+    </form>
+    <button class="new-btn" onclick="showNewEmployeeForm()">+ New Employee</button>
+    <button class="new-btn" onclick="showEmployeeList()" style="display:none" id="back-btn">Back to List</button>
+</div>
+
+<h4 class="table-label" id="recruitment-label">Full Employee List</h4>
+
+<div id="employee-list">
+<table>
+<tr>
+<th>Staff ID</th><th>First</th><th>Last</th><th>Username</th><th>Email</th>
+<th>Dept</th><th>Division</th><th>Manager</th><th>Position</th><th>Country</th>
+<th>Email Status</th><th>Join Status</th>
+</tr>
+
+{% for e in employees %}
+<tr>
+<td>{{ e[0] }}</td><td>{{ e[1] }}</td><td>{{ e[2] }}</td>
+<td>{{ e[3] }}</td><td>{{ e[4] }}</td><td>{{ e[5] }}</td><td>{{ e[6] }}</td>
+<td>{{ e[7] }}</td><td>{{ e[8] }}</td><td>{{ e[9] }}</td>
+<td class="{{'green' if e[10]=='Created' else 'red'}}">{{ e[10] }}</td>
+<td>{{ e[11] }}</td>
+</tr>
+{% endfor %}  <!-- ✅ MUST close for-loop -->
+
+</table>
+</div>
+
+<div id="new-employee-form" style="display:none">
+<form method="post" action="/save_employees">
+<table>
+<tr>
+<th>Staff ID</th><th>First</th><th>Last</th><th>Username</th><th>Email</th>
+<th>Dept</th><th>Division</th><th>Manager</th><th>Position</th><th>Country</th>
+</tr>
+
+{% for i in range(5) %}
+<tr>
+<td><input name="staff_id"></td><td><input name="first_name"></td><td><input name="last_name"></td>
+<td><input name="username"></td><td><input name="email"></td>
+<td><input name="department"></td><td><input name="division"></td>
+<td><input name="manager"></td><td><input name="position"></td><td><input name="country"></td>
+</tr>
+{% endfor %}
+
+</table>
+<button>Save Employees</button>
+</form>
+</div>
+
+<script>
+function showNewEmployeeForm(){
+    document.getElementById('employee-list').style.display='none';
+    document.getElementById('new-employee-form').style.display='block';
+    document.getElementById('recruitment-label').innerText='New Employee Addition';
+    document.getElementById('back-btn').style.display='inline-block';
+}
+function showEmployeeList(){
+    document.getElementById('employee-list').style.display='block';
+    document.getElementById('new-employee-form').style.display='none';
+    document.getElementById('recruitment-label').innerText='Full Employee List';
+    document.getElementById('back-btn').style.display='none';
+}
+</script>
+
+{% endblock %}  <!-- ✅ MUST close block content -->

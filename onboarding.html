@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="top-actions">
+    <button type="button" onclick="showAll()">Full Employee List</button>
+    <button type="button" onclick="showNew()">New Employees</button>
+</div>
+
+<h4 class="table-label" id="onboarding-label">Full Employee List</h4>
+
+<!-- Full employee list -->
+<div id="all_employees">
+<table>
+<tr>
+<th>Staff ID</th><th>First</th><th>Last</th><th>Username</th><th>Email</th>
+<th>Dept</th><th>Division</th><th>Manager</th><th>Position</th><th>Country</th>
+<th>Email Status</th><th>Join Status</th>
+</tr>
+{% for e in employees %}
+<tr>
+<td>{{ e[0] }}</td><td>{{ e[1] }}</td><td>{{ e[2] }}</td><td>{{ e[3] }}</td><td>{{ e[4] }}</td>
+<td>{{ e[5] }}</td><td>{{ e[6] }}</td><td>{{ e[7] }}</td><td>{{ e[8] }}</td><td>{{ e[9] }}</td>
+<td class="{{'green' if e[10]=='Created' else 'red'}}">{{ e[10] }}</td>
+<td>{{ e[11] }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+<!-- New employees list -->
+<div id="new_employees" style="display:none;">
+<form id="mailboxForm">
+<table>
+<tr>
+<th>Select</th><th>Staff ID</th><th>First</th><th>Last</th><th>Username</th>
+<th>Email</th><th>Dept</th><th>Division</th><th>Manager</th><th>Position</th>
+<th>Country</th><th>Email Status</th><th>Join Status</th>
+</tr>
+{% for e in new_employees %}
+<tr>
+<td><input type="checkbox" name="emp_id" value="{{ e[0] }}"></td>
+<td>{{ e[0] }}</td><td>{{ e[1] }}</td><td>{{ e[2] }}</td><td>{{ e[3] }}</td>
+<td>{{ e[4] }}</td><td>{{ e[5] }}</td><td>{{ e[6] }}</td><td>{{ e[7] }}</td>
+<td>{{ e[8] }}</td><td>{{ e[9] }}</td><td>{{ e[10] }}</td><td>{{ e[11] }}</td>
+</tr>
+{% endfor %}
+</table>
+<button type="button" onclick="createMailbox()">Create Mailbox</button>
+</form>
+</div>
+
+<script>
+function showAll(){
+    document.getElementById('all_employees').style.display='block';
+    document.getElementById('new_employees').style.display='none';
+    document.getElementById('onboarding-label').innerText = 'Full Employee List';
+}
+function showNew(){
+    document.getElementById('all_employees').style.display='none';
+    document.getElementById('new_employees').style.display='block';
+    document.getElementById('onboarding-label').innerText = 'New Employee List';
+}
+function createMailbox(){
+    let form = document.getElementById('mailboxForm');
+    let formData = new FormData(form);
+    fetch("/create_mailbox", {method:"POST", body:formData})
+    .then(resp=>resp.json())
+    .then(data=>alert(data.message))
+    .then(()=>location.reload());
+}
+</script>
+
+{% endblock %}
